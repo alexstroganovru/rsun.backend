@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Dictionaries;
+
+use App\Dictionaries\ModelDictionary;
+use App\Dictionaries\Dictionary;
+
+class $MODULE_NAME$Dictionary extends Dictionary
+{
+    public const string TABLE = 'default_$MODULE_NAME_LOWER$s';
+
+    public const string TABLE_STATUS = 'default_$MODULE_NAME_LOWER$_statuses';
+
+    public const string TABLE_LOG = 'default_$MODULE_NAME_LOWER$_logs';
+
+    public const string MORPH_ALIAS = '$MODULE_NAME_LOWER$';
+
+    // FIELD
+
+    public const string FIELD_ID = ModelDictionary::FIELD_ID;
+
+    public const string FIELD_RELATION_ID = '$MODULE_NAME_LOWER$_id';
+
+    public const string FIELD_TITLE = 'title';
+
+    public const string FIELD_STATUS = ModelDictionary::FIELD_STATUS;
+
+    // RELATIONSHIP
+
+    public const string RELATIONSHIP_SELF = self::MORPH_ALIAS;
+
+    public const string RELATIONSHIP_SELF_LIST = '$MODULE_NAME_LOWER$List';
+}

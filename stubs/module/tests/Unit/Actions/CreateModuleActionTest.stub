@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Actions\Create$MODULE_NAME$Action;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\Create$MODULE_NAME$Data;
+
+uses(Tests\ModulesTestCase::class)
+    ->group('actions', 'modules', 'modules-default', 'module-$MODULE_NAME_LOWER$');
+
+test('successfully create new $MODULE_NAME_LOWER$', function (): void {
+    $data = Create$MODULE_NAME$Data::from(make$MODULE_NAME$Data());
+
+    $$MODULE_NAME_LOWER$ = (new Create$MODULE_NAME$Action($data))->handle();
+
+    expect($$MODULE_NAME_LOWER$->title)->toBe($data->title);
+});

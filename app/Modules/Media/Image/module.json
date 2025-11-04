@@ -1,0 +1,11 @@
+{
+    "name": "MediaImage",
+    "alias": "media_image",
+    "description": "",
+    "keywords": [],
+    "priority": 51,
+    "providers": [
+        "Media\\Image\\Module\\Providers\\ImageMediaServiceProvider"
+    ],
+    "files": []
+}

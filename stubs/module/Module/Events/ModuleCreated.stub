@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Events;
+
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Dictionaries\$MODULE_NAME$Dictionary;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Entities\$MODULE_NAME$;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Enums\$MODULE_NAME$StatusEnum;
+use Illuminate\Foundation\Events\Dispatchable;
+use Illuminate\Queue\SerializesModels;
+
+final class $MODULE_NAME$Created
+{
+    use Dispatchable;
+    use SerializesModels;
+
+    public function __construct(public readonly $MODULE_NAME$ $$MODULE_NAME_LOWER$)
+    {
+        $$MODULE_NAME_LOWER$->statusList()->create([$MODULE_NAME$Dictionary::FIELD_STATUS => $MODULE_NAME$StatusEnum::default()]);
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "name": "HttpAdmin",
+    "alias": "http_admin",
+    "description": "",
+    "keywords": [],
+    "priority": 602,
+    "providers": [
+        "Http\\Admin\\Module\\Providers\\HttpAdminServiceProvider"
+    ],
+    "files": []
+}

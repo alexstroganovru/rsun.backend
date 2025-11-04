@@ -1,0 +1,11 @@
+{
+    "name": "Discount",
+    "alias": "shop_discount",
+    "description": "",
+    "keywords": [],
+    "priority": 104,
+    "providers": [
+        "Shop\\Discount\\Module\\Providers\\DiscountServiceProvider"
+    ],
+    "files": []
+}

@@ -1,0 +1,11 @@
+{
+    "name": "Order",
+    "alias": "shop_order",
+    "description": "",
+    "keywords": [],
+    "priority": 106,
+    "providers": [
+        "Shop\\Order\\Module\\Providers\\OrderServiceProvider"
+    ],
+    "files": []
+}

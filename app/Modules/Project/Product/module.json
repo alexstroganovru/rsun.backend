@@ -1,0 +1,11 @@
+{
+    "name": "ProjectProduct",
+    "alias": "project_product",
+    "description": "",
+    "keywords": [],
+    "priority": 402,
+    "providers": [
+        "Project\\Product\\Module\\Providers\\ProjectProductServiceProvider"
+    ],
+    "files": []
+}

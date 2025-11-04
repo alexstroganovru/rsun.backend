@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Actions;
+
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Entities\$MODULE_NAME$;
+
+final class Delete$MODULE_NAME$Action extends $MODULE_NAME$Action
+{
+    public function handle(): void
+    {
+        $this->validate();
+
+        $this->repository->delete($this->$MODULE_NAME_LOWER$);
+    }
+}

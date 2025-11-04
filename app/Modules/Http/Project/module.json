@@ -1,0 +1,11 @@
+{
+    "name": "HttpProject",
+    "alias": "http_project",
+    "description": "",
+    "keywords": [],
+    "priority": 601,
+    "providers": [
+        "Http\\Project\\Module\\Providers\\HttpProjectServiceProvider"
+    ],
+    "files": []
+}

@@ -1,0 +1,138 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Repositories;
+
+use App\Dictionaries\ModelDictionary;
+use DB;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\ChangeStatus$MODULE_NAME$Data;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\Create$MODULE_NAME$Data;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\Log\ChangeStatus$MODULE_NAME$LogData;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\Log\Update$MODULE_NAME$LogData;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\Update$MODULE_NAME$Data;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Dictionaries\$MODULE_NAME$Dictionary;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Entities\$MODULE_NAME$;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Enums\$MODULE_NAME$LogTypeEnum;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Enums\$MODULE_NAME$StatusEnum;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Exceptions\Entity\$MODULE_NAME$\$MODULE_NAME$NotChangeStatus;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Exceptions\Entity\$MODULE_NAME$\$MODULE_NAME$NotCreated;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Exceptions\Entity\$MODULE_NAME$\$MODULE_NAME$NotDeleted;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Exceptions\Entity\$MODULE_NAME$\$MODULE_NAME$NotFound;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Exceptions\Entity\$MODULE_NAME$\$MODULE_NAME$NotUpdated;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Repositories\Contracts\$MODULE_NAME$RepositoryContract;
+use Throwable;
+
+final readonly class $MODULE_NAME$Repository extends Repository implements $MODULE_NAME$RepositoryContract
+{
+    private array $defaultRelationships;
+
+    public function __construct()
+    {
+        $this->defaultRelationships = [];
+    }
+
+    public function existsById(string $$MODULE_NAME_LOWER$Id): bool
+    {
+        return $MODULE_NAME$::query()->whereKey($$MODULE_NAME_LOWER$Id)->exists();
+    }
+
+    public function findById(string $$MODULE_NAME_LOWER$Id): $MODULE_NAME$
+    {
+        return $MODULE_NAME$::query()->whereKey($$MODULE_NAME_LOWER$Id)->first() ?? throw new $MODULE_NAME$NotFound();
+    }
+
+    public function load($MODULE_NAME$ $$MODULE_NAME_LOWER$, string|array $relationship = []): $MODULE_NAME$
+    {
+        if (is_string($relationship)) {
+            $relationship = ! str_contains($relationship, ',') ? [$relationship] : explode(',', $relationship);
+        }
+
+        $relationship = collect($relationship)->map(static fn (string $element) => mb_trim($element))->all();
+
+        $$MODULE_NAME_LOWER$->load(array_unique(array_merge($relationship, $this->defaultRelationships)));
+
+        return $$MODULE_NAME_LOWER$;
+    }
+
+    public function fresh($MODULE_NAME$ $$MODULE_NAME_LOWER$): $MODULE_NAME$
+    {
+        return $$MODULE_NAME_LOWER$->fresh();
+    }
+
+    public function create(Create$MODULE_NAME$Data $data): $MODULE_NAME$
+    {
+        try {
+            return DB::transaction(static function () use ($data): $MODULE_NAME$ {
+                /** @var $MODULE_NAME$ $$MODULE_NAME_LOWER$ */
+                $$MODULE_NAME_LOWER$ = $MODULE_NAME$::query()->create($data->toArray());
+
+                $$MODULE_NAME_LOWER$->logList()->create([
+                    ModelDictionary::FIELD_LOG_TYPE => $MODULE_NAME$LogTypeEnum::NEW,
+                    ModelDictionary::FIELD_DATA => $data,
+                ]);
+
+                return $$MODULE_NAME_LOWER$;
+            });
+        } catch (Throwable $e) {
+            report($e);
+            throw new $MODULE_NAME$NotCreated($e->getMessage(), previous: $e);
+        }
+    }
+
+    public function update($MODULE_NAME$ $$MODULE_NAME_LOWER$, Update$MODULE_NAME$Data $data): void
+    {
+        try {
+            DB::transaction(static function () use ($$MODULE_NAME_LOWER$, $data): void {
+                $$MODULE_NAME_LOWER$->logList()->create([
+                    ModelDictionary::FIELD_LOG_TYPE => $MODULE_NAME$LogTypeEnum::UPDATE,
+                    ModelDictionary::FIELD_DATA => Update$MODULE_NAME$LogData::from(['new_data' => $data]),
+                ]);
+
+                $$MODULE_NAME_LOWER$->update($data->toArray());
+            });
+        } catch (Throwable $e) {
+            report($e);
+            throw new $MODULE_NAME$NotUpdated($e->getMessage(), previous: $e);
+        }
+    }
+
+    public function delete($MODULE_NAME$ $$MODULE_NAME_LOWER$): void
+    {
+        try {
+            DB::transaction(static function () use ($$MODULE_NAME_LOWER$): void {
+                $$MODULE_NAME_LOWER$->logList()->create([ModelDictionary::FIELD_LOG_TYPE => $MODULE_NAME$LogTypeEnum::DELETE]);
+                $$MODULE_NAME_LOWER$->delete();
+            });
+        } catch (Throwable $e) {
+            report($e);
+            throw new $MODULE_NAME$NotDeleted($e->getMessage(), previous: $e);
+        }
+    }
+
+    public function changeStatus($MODULE_NAME$ $$MODULE_NAME_LOWER$, ChangeStatus$MODULE_NAME$Data $data): void
+    {
+        try {
+            DB::transaction(static function () use ($$MODULE_NAME_LOWER$, $data): void {
+                $$MODULE_NAME_LOWER$->logList()->create([
+                    ModelDictionary::FIELD_LOG_TYPE => $MODULE_NAME$LogTypeEnum::CHANGE_STATUS,
+                    ModelDictionary::FIELD_DATA => ChangeStatus$MODULE_NAME$LogData::from([
+                        'old_status' => $$MODULE_NAME_LOWER$->{$MODULE_NAME$Dictionary::FIELD_STATUS} ?? $MODULE_NAME$StatusEnum::default(),
+                        'new_status' => $data->status,
+                        'data' => $data->data,
+                    ]),
+                ]);
+
+                $$MODULE_NAME_LOWER$->statusList()->create([
+                    ModelDictionary::FIELD_STATUS => $data->status,
+                    ModelDictionary::FIELD_STATUS_NOTES => $data->notes,
+                ]);
+
+                $$MODULE_NAME_LOWER$->forceFill([$MODULE_NAME$Dictionary::FIELD_STATUS => $data->status])->save();
+            });
+        } catch (Throwable $e) {
+            report($e);
+            throw new $MODULE_NAME$NotChangeStatus($e->getMessage(), previous: $e);
+        }
+    }
+}

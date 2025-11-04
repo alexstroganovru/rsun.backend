@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Entities;
+
+use App\Dictionaries\ModelDictionary;
+use App\Models\LogModel;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Dictionaries\$MODULE_NAME$Dictionary;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Enums\$MODULE_NAME$LogTypeEnum;
+
+class $MODULE_NAME$Log extends LogModel
+{
+    protected $table = $MODULE_NAME$Dictionary::TABLE_LOG;
+
+    protected function casts(): array
+    {
+        return [...parent::casts(), ModelDictionary::FIELD_LOG_TYPE => $MODULE_NAME$LogTypeEnum::class];
+    }
+}

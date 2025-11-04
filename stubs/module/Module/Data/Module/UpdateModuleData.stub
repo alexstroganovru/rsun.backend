@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$;
+
+use OpenApi\Annotations as OA;
+
+/**
+ * @OA\Schema(
+ *    schema="Update$MODULE_NAME$Data",
+ *
+ *    @OA\Property(property="title", type="string", nullable=true),
+ * )
+ */
+final class Update$MODULE_NAME$Data extends Create$MODULE_NAME$Data {}

@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$;
+
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\Data;
+use OpenApi\Annotations as OA;
+use Spatie\LaravelData\Attributes\Validation\Required;
+use Spatie\LaravelData\Attributes\Validation\StringType;
+
+/**
+ * @OA\Schema(
+ *    schema="Create$MODULE_NAME$Data",
+ *    required={"title"},
+ *
+ *    @OA\Property(property="title", type="string"),
+ * )
+ */
+class Create$MODULE_NAME$Data extends Data
+{
+    public function __construct(
+        #[Required, StringType]
+        public readonly string $title,
+    ) {}
+}

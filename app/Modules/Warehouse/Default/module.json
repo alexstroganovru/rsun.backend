@@ -1,0 +1,11 @@
+{
+    "name": "Warehouse",
+    "alias": "warehouse",
+    "description": "",
+    "keywords": [],
+    "priority": 300,
+    "providers": [
+        "Warehouse\\Default\\Module\\Providers\\WarehouseServiceProvider"
+    ],
+    "files": []
+}

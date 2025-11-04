@@ -1,0 +1,11 @@
+{
+    "name": "WarehouseProduct",
+    "alias": "warehouse_product",
+    "description": "",
+    "keywords": [],
+    "priority": 301,
+    "providers": [
+        "Warehouse\\Product\\Module\\Providers\\WarehouseProductServiceProvider"
+    ],
+    "files": []
+}

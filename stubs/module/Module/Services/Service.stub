@@ -1,0 +1,9 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Services;
+
+use App\Services\Service as BaseService;
+
+abstract class Service extends BaseService {}

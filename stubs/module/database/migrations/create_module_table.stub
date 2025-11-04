@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Services\Migration;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Dictionaries\$MODULE_NAME$Dictionary;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Entities\$MODULE_NAME$;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Enums\$MODULE_NAME$StatusEnum;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class() extends Migration
+{
+    public function up(): void
+    {
+        Schema::create($MODULE_NAME$Dictionary::TABLE, function (Blueprint $table): void {
+            $this->addFieldId($table);
+
+            $this->addFieldStatus($table, $MODULE_NAME$Dictionary::FIELD_STATUS, default: $MODULE_NAME$StatusEnum::default());
+
+            $this->addTimestamps($table);
+        });
+
+        $this->addTableStatus($MODULE_NAME$::class, default: $MODULE_NAME$StatusEnum::default());
+
+        $this->addTableLog($MODULE_NAME$::class);
+    }
+
+    public function down(): void
+    {
+        $this->removeTableLog($MODULE_NAME$::class);
+        $this->removeTableStatus($MODULE_NAME$::class);
+        Schema::dropIfExists($MODULE_NAME$Dictionary::TABLE);
+    }
+};

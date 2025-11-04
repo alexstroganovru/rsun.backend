@@ -1,0 +1,8 @@
+<?php
+
+uses(Tests\ModulesTestCase::class)
+    ->group('modules', 'module-$CLASS$');
+
+test('successfully $CLASS$', function (): void {
+    expect(true)->toBeTrue();
+});

@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Actions;
+
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\Create$MODULE_NAME$Data;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Entities\$MODULE_NAME$;
+
+final class Create$MODULE_NAME$Action extends Action
+{
+    public function __construct(public Create$MODULE_NAME$Data $data)
+    {
+        parent::__construct();
+    }
+
+    public function handle(): $MODULE_NAME$
+    {
+        return $this->repository->create($this->data);
+    }
+}

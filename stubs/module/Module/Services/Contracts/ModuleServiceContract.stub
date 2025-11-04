@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Services\Contracts;
+
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\ChangeStatus$MODULE_NAME$Data;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\Update$MODULE_NAME$Data;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Entities\$MODULE_NAME$;
+
+interface $MODULE_NAME$ServiceContract
+{
+    public function get(): $MODULE_NAME$;
+
+    public function set($MODULE_NAME$ $$MODULE_NAME_LOWER$): self;
+
+    public function refresh(): self;
+
+    public function update(Update$MODULE_NAME$Data $data, bool $refresh = false): self;
+
+    public function delete(): void;
+
+    public function changeStatus(ChangeStatus$MODULE_NAME$Data $data, bool $refresh = false): self;
+}

@@ -1,0 +1,11 @@
+{
+    "name": "ProjectMenu",
+    "alias": "project_menu",
+    "description": "",
+    "keywords": [],
+    "priority": 401,
+    "providers": [
+        "Project\\Menu\\Module\\Providers\\ProjectMenuServiceProvider"
+    ],
+    "files": []
+}

@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Services;
+
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Actions\Create$MODULE_NAME$Action;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\Create$MODULE_NAME$Data;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Entities\$MODULE_NAME$;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Repositories\$MODULE_NAME$Repository;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Repositories\Contracts\$MODULE_NAME$RepositoryContract;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Services\Contracts\$MODULE_NAME$ServiceContract;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Services\$MODULE_NAME$ServiceFactory;
+
+final class $MODULE_NAME$Manager
+{
+    public static function byNew(Create$MODULE_NAME$Data $data): $MODULE_NAME$ServiceContract
+    {
+        return self::service((new Create$MODULE_NAME$Action($data))->handle());
+    }
+
+    // ---
+
+    public static function service($MODULE_NAME$ $$MODULE_NAME_LOWER$): $MODULE_NAME$ServiceContract
+    {
+        return self::factory()
+            ->withModel($$MODULE_NAME_LOWER$)
+            ->make();
+    }
+
+    public static function repository(): $MODULE_NAME$RepositoryContract
+    {
+        return new $MODULE_NAME$Repository();
+        // return app()->make($MODULE_NAME$RepositoryContract::class); // FIXME: NOT IDEAS WHY NOT WORKING
+    }
+
+    // ---
+
+    private static function factory(): $MODULE_NAME$ServiceFactory
+    {
+        return new $MODULE_NAME$ServiceFactory();
+    }
+}

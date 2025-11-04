@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache"
+>
+    <testsuites>
+        <!--
+        <testsuite name="Architecture">
+            <directory suffix="Test.php">tests/Architecture</directory>
+        </testsuite>
+        -->
+        <testsuite name="Unit">
+            <directory suffix="Test.php">tests/Unit</directory>
+            <directory suffix="Test.php">./App/Modules/Default/*/Tests/Unit</directory>
+            <directory suffix="Test.php">./App/Modules/Media/*/Tests/Unit</directory>
+            <directory suffix="Test.php">./App/Modules/Shop/*/Tests/Unit</directory>
+            <directory suffix="Test.php">./App/Modules/Payment/*/Tests/Unit</directory>
+            <directory suffix="Test.php">./App/Modules/Warehouse/*/Tests/Unit</directory>
+            <directory suffix="Test.php">./App/Modules/Admin/*/Tests/Unit</directory>
+            <directory suffix="Test.php">./App/Modules/Project/*/Tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory suffix="Test.php">./App/Modules/Http/*/Tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app/Modules/Default/*/Module</directory>
+            <directory>app/Modules/Media/*/Module</directory>
+
+            <directory>app/Modules/Shop/*/Module</directory>
+            <directory>app/Modules/Payment/*/Module</directory>
+            <directory>app/Modules/Warehouse/*/Module</directory>
+
+            <directory>app/Modules/Admin/*/Module</directory>
+            <directory>app/Modules/Project/*/Module</directory>
+
+            <!-- <directory>app/Modules/Http</directory> -->
+        </include>
+        <exclude>
+            <directory>app/Modules/Default/*/Module/Data</directory>
+            <directory>app/Modules/Default/*/Module/Entities</directory>
+            <directory>app/Modules/Default/*/Module/Enums</directory>
+            <directory>app/Modules/Default/*/Module/Providers</directory>
+            <directory>app/Modules/Default/*/Module/Dictionaries</directory>
+            <directory>app/Modules/Default/*/Module/Exceptions</directory>
+
+            <directory>app/Modules/Media/*/Module/Data</directory>
+            <directory>app/Modules/Media/*/Module/Entities</directory>
+            <directory>app/Modules/Media/*/Module/Enums</directory>
+            <directory>app/Modules/Media/*/Module/Providers</directory>
+            <directory>app/Modules/Media/*/Module/Dictionaries</directory>
+            <directory>app/Modules/Media/*/Module/Exceptions</directory>
+
+
+            <directory>app/Modules/Shop/*/Module/Data</directory>
+            <directory>app/Modules/Shop/*/Module/Entities</directory>
+            <directory>app/Modules/Shop/*/Module/Enums</directory>
+            <directory>app/Modules/Shop/*/Module/Providers</directory>
+            <directory>app/Modules/Shop/*/Module/Dictionaries</directory>
+            <directory>app/Modules/Shop/*/Module/Exceptions</directory>
+
+            <directory>app/Modules/Payment/*/Module/Data</directory>
+            <directory>app/Modules/Payment/*/Module/Entities</directory>
+            <directory>app/Modules/Payment/*/Module/Enums</directory>
+            <directory>app/Modules/Payment/*/Module/Providers</directory>
+            <directory>app/Modules/Payment/*/Module/Dictionaries</directory>
+            <directory>app/Modules/Payment/*/Module/Exceptions</directory>
+
+            <directory>app/Modules/Warehouse/*/Module/Data</directory>
+            <directory>app/Modules/Warehouse/*/Module/Entities</directory>
+            <directory>app/Modules/Warehouse/*/Module/Enums</directory>
+            <directory>app/Modules/Warehouse/*/Module/Providers</directory>
+            <directory>app/Modules/Warehouse/*/Module/Dictionaries</directory>
+            <directory>app/Modules/Warehouse/*/Module/Exceptions</directory>
+
+
+            <directory>app/Modules/Admin/*/Module/Data</directory>
+            <directory>app/Modules/Admin/*/Module/Entities</directory>
+            <directory>app/Modules/Admin/*/Module/Enums</directory>
+            <directory>app/Modules/Admin/*/Module/Providers</directory>
+            <directory>app/Modules/Admin/*/Module/Dictionaries</directory>
+            <directory>app/Modules/Admin/*/Module/Exceptions</directory>
+
+            <directory>app/Modules/Project/*/Module/Data</directory>
+            <directory>app/Modules/Project/*/Module/Entities</directory>
+            <directory>app/Modules/Project/*/Module/Enums</directory>
+            <directory>app/Modules/Project/*/Module/Providers</directory>
+            <directory>app/Modules/Project/*/Module/Dictionaries</directory>
+            <directory>app/Modules/Project/*/Module/Exceptions</directory>
+        </exclude>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing" force="true"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="DB_CONNECTION" value="pgsql"/>
+        <env name="DB_HOST" value="rsun_db"/>
+        <env name="DB_DATABASE" value="rsun"/>
+        <env name="DB_USERNAME" value="rsun"/>
+        <env name="DB_PASSWORD" value="rsun"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="MAIL_MAILER" value="array"/>
+
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+    </php>
+</phpunit>

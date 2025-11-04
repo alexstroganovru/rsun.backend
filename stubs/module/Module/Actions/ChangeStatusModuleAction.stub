@@ -1,0 +1,25 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Actions;
+
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\ChangeStatus$MODULE_NAME$Data;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Entities\$MODULE_NAME$;
+
+final class ChangeStatus$MODULE_NAME$Action extends $MODULE_NAME$Action
+{
+    public function __construct(
+        public $MODULE_NAME$ $$MODULE_NAME_LOWER$,
+        public ChangeStatus$MODULE_NAME$Data $data,
+    ) {
+        parent::__construct($$MODULE_NAME_LOWER$);
+    }
+
+    public function handle(): void
+    {
+        $this->validate();
+
+        $this->repository->changeStatus($this->$MODULE_NAME_LOWER$, $this->data);
+    }
+}

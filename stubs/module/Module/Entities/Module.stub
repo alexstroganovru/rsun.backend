@@ -1,0 +1,70 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Entities;
+
+use App\Dictionaries\ModelDictionary;
+use App\Models\Contracts\HasLog;
+use App\Models\Contracts\HasStatus;
+use App\Models\Traits\Date\DeleteAt;
+use App\Models\Traits\HasAlias;
+use $MODULE_GROUP$\$MODULE_NAME$\Database\Factories\$MODULE_NAME$Factory;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Dictionaries\$MODULE_NAME$Dictionary;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Enums\$MODULE_NAME$StatusEnum;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Events\$MODULE_NAME$Created;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
+class $MODULE_NAME$ extends Entity implements HasLog, HasStatus
+{
+    use DeleteAt;
+    use HasAlias;
+    use HasFactory;
+
+    public const string MORPH_ALIAS = $MODULE_NAME$Dictionary::MORPH_ALIAS;
+
+    protected $table = $MODULE_NAME$Dictionary::TABLE;
+
+    protected $fillable = [
+        $MODULE_NAME$Dictionary::FIELD_TITLE,
+    ];
+
+
+    protected $dispatchesEvents = [ModelDictionary::EVENT_BASE_CREATED => $MODULE_NAME$Created::class];
+
+    public function statusList(): HasMany
+    {
+        return $this->hasMany($MODULE_NAME$Status::class, $MODULE_NAME$Dictionary::FIELD_RELATION_ID)->latest();
+    }
+
+    public function lastStatus(): HasOne
+    {
+        return $this->statusList()->one();
+    }
+
+    public function logList(): HasMany
+    {
+        return $this->hasMany($MODULE_NAME$Log::class, $MODULE_NAME$Dictionary::FIELD_RELATION_ID)->latest();
+    }
+
+    public function lastLog(): HasOne
+    {
+        return $this->logList()->one();
+    }
+
+    protected function casts(): array
+    {
+        return [
+            $MODULE_NAME$Dictionary::FIELD_STATUS => $MODULE_NAME$StatusEnum::class,
+
+            ...parent::casts(),
+        ];
+    }
+
+    protected static function newFactory(): $MODULE_NAME$Factory
+    {
+        return $MODULE_NAME$Factory::new();
+    }
+}

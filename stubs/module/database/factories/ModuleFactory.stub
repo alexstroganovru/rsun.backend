@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Database\Factories;
+
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Dictionaries\$MODULE_NAME$Dictionary;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Entities\$MODULE_NAME$;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+final class $MODULE_NAME$Factory extends Factory
+{
+    protected $model = $MODULE_NAME$::class;
+
+    public function definition(): array
+    {
+        return [
+            $MODULE_NAME$Dictionary::FIELD_TITLE => $this->faker->sentence,
+        ];
+    }
+}

@@ -1,0 +1,9 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Exceptions\Entity\$MODULE_NAME$;
+
+use App\Exceptions\Model\ModelNotFound;
+
+class $MODULE_NAME$NotFound extends ModelNotFound {}

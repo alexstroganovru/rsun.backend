@@ -1,0 +1,9 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Entities;
+
+use App\Models\Model;
+
+abstract class Entity extends Model {}

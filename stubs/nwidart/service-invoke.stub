@@ -1,0 +1,12 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $CLASS_NAMESPACE$;
+
+use App\Services\Service as BaseService;
+
+class $CLASS$ extends BaseService
+{
+    public function __invoke() {}
+}

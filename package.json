@@ -1,0 +1,25 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite",
+        "gulp": "cd ../netcat.frontend/ && npm run watch",
+        "dev-basket": "cd ./app/Modules/Project/Http/resources/assets/js/ximiia/basket && npm run dev",
+        "build-basket": "cd ./app/Modules/Project/Http/resources/assets/js/ximiia/basket/ && npm run build",
+        "lint-basket": "cd ./app/Modules/Project/Http/resources/assets/js/ximiia/basket/ && npm run lint"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.0.14",
+        "@vitejs/plugin-vue": "^5.2.1",
+        "axios": "^1.8",
+        "concurrently": "^9.0.1",
+        "laravel-vite-plugin": "^1.0",
+        "tailwindcss": "^4",
+        "vite": "^6"
+    },
+    "dependencies": {
+        "pinia": "^3",
+        "vue": "^3.5"
+    }
+}

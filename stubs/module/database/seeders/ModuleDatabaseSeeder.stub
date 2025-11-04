@@ -1,0 +1,12 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Database\Seeders;
+
+use Illuminate\Database\Seeder;
+
+class $MODULE_NAME$DatabaseSeeder extends Seeder
+{
+    public function run(): void {}
+}

@@ -1,0 +1,11 @@
+{
+    "name": "Component",
+    "alias": "default_component",
+    "description": "",
+    "keywords": [],
+    "priority": 4,
+    "providers": [
+        "Default\\Component\\Module\\Providers\\ComponentServiceProvider"
+    ],
+    "files": []
+}

@@ -1,0 +1,14 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $NAMESPACE$;
+
+use App\Data\Data as BaseData;
+
+class $CLASS$ extends BaseData
+{
+    public function __construct(
+        //
+    ){}
+}

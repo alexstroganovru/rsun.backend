@@ -1,0 +1,18 @@
+workbench:
+#  install: true
+#  user: admin@laravel.com
+  sync:
+    - from: storage
+      to: workbench/storage
+      reverse: true
+#  build:
+#    - asset-publish
+  discovers:
+    web: false
+    api: false
+    commands: false
+    views: false
+  providers:
+    - Spatie\LaravelData\LaravelDataServiceProvider
+    - Spatie\MediaLibrary\MediaLibraryServiceProvider
+    - Workbench\App\Providers\WorkbenchServiceProvider

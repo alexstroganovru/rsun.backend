@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Repositories\Contracts;
+
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\ChangeStatus$MODULE_NAME$Data;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\Create$MODULE_NAME$Data;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\Update$MODULE_NAME$Data;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Entities\$MODULE_NAME$;
+
+interface $MODULE_NAME$RepositoryContract
+{
+    public function existsById(string $$MODULE_NAME_LOWER$Id): bool;
+
+    public function findById(string $$MODULE_NAME_LOWER$Id): $MODULE_NAME$;
+
+    public function load($MODULE_NAME$ $$MODULE_NAME_LOWER$, string|array $relationship = []): $MODULE_NAME$;
+
+    public function fresh($MODULE_NAME$ $$MODULE_NAME_LOWER$): $MODULE_NAME$;
+
+    public function create(Create$MODULE_NAME$Data $data): $MODULE_NAME$;
+
+    public function update($MODULE_NAME$ $$MODULE_NAME_LOWER$, Update$MODULE_NAME$Data $data): void;
+
+    public function delete($MODULE_NAME$ $$MODULE_NAME_LOWER$): void;
+
+    public function changeStatus($MODULE_NAME$ $$MODULE_NAME_LOWER$, ChangeStatus$MODULE_NAME$Data $data): void;
+}

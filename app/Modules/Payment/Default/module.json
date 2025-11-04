@@ -1,0 +1,11 @@
+{
+    "name": "Payment",
+    "alias": "payment",
+    "description": "",
+    "keywords": [],
+    "priority": 200,
+    "providers": [
+        "Payment\\Default\\Module\\Providers\\PaymentServiceProvider"
+    ],
+    "files": []
+}

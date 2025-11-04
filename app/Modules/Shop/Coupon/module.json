@@ -1,0 +1,11 @@
+{
+    "name": "Coupon",
+    "alias": "shop_coupon",
+    "description": "",
+    "keywords": [],
+    "priority": 103,
+    "providers": [
+        "Shop\\Coupon\\Module\\Providers\\CouponServiceProvider"
+    ],
+    "files": []
+}

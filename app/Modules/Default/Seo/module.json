@@ -1,0 +1,11 @@
+{
+    "name": "Seo",
+    "alias": "default_seo",
+    "description": "",
+    "keywords": [],
+    "priority": 3,
+    "providers": [
+        "Default\\Seo\\Module\\Providers\\SeoServiceProvider"
+    ],
+    "files": []
+}

@@ -1,0 +1,9 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Media\Image\Module\Services;
+
+use App\Services\AbstractService as BaseService;
+
+abstract class AbstractService extends BaseService {}

@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $CLASS_NAMESPACE$;
+
+use App\Exceptions\Exception;
+use App\Requests\Request;
+use Illuminate\Http\Response;
+
+class $CLASS$ extends Exception
+{
+    public function render(Request $request): Response
+    {
+    }
+}

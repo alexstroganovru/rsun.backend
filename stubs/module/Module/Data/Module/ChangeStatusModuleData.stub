@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$;
+
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\Data;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Enums\$MODULE_NAME$StatusEnum;
+use OpenApi\Annotations as OA;
+use Spatie\LaravelData\Attributes\Validation\Enum;
+use Spatie\LaravelData\Attributes\Validation\Required;
+use Spatie\LaravelData\Attributes\Validation\Nullable;
+use Spatie\LaravelData\Attributes\Validation\StringType;
+use Spatie\LaravelData\Attributes\Validation\ArrayType;
+
+/**
+ * @OA\Schema(
+ *    schema="ChangeStatus$MODULE_NAME$Data",
+ *    required={"status"},
+ *
+ *    @OA\Property(property="status", ref="#/components/schemas/$MODULE_NAME$StatusEnum"),
+ *    @OA\Property(property="notes", type="string", nullable=true),
+ *    @OA\Property(property="data", type="array"),
+ * )
+ */
+class ChangeStatus$MODULE_NAME$Data extends Data
+{
+    public function __construct(
+        #[Required, Enum($MODULE_NAME$StatusEnum::class)]
+        public readonly $MODULE_NAME$StatusEnum $status,
+
+        #[Nullable, StringType]
+        public readonly ?string $notes = null,
+        #[ArrayType]
+        public readonly array $data = [],
+    ) {}
+}

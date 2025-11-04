@@ -1,0 +1,13 @@
+{
+    "name": "Http - Project",
+    "authors": [
+        {
+            "name": "Alexandr Stroganov",
+            "email": "me@alexstroganov.ru",
+            "homepage": "https://gitlab.com/alexstroganovru"
+        }
+    ],
+    "require": {
+        "spatie/laravel-multitenancy": "^4.0"
+    }
+}

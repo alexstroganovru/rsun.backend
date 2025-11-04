@@ -1,0 +1,13 @@
+{
+    "name": "Media - Default",
+    "authors": [
+        {
+            "name": "Alexandr Stroganov",
+            "email": "me@alexstroganov.ru",
+            "homepage": "https://gitlab.com/alexstroganovru"
+        }
+    ],
+    "require": {
+        "spatie/laravel-medialibrary": "^11.11"
+    }
+}

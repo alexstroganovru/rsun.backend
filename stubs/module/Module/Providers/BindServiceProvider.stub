@@ -1,0 +1,25 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Providers;
+
+use App\Providers\AbstractBindServiceProvider;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Repositories\Contracts\$MODULE_NAME$RepositoryContract;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Services\Contracts\$MODULE_NAME$ServiceContract;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Repositories\$MODULE_NAME$Repository;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Services\$MODULE_NAME$Service;
+
+
+class BindServiceProvider extends AbstractBindServiceProvider
+{
+    protected function repositories(): void
+    {
+        $this->app->bind($MODULE_NAME$RepositoryContract::class, $MODULE_NAME$Repository::class);
+    }
+
+    protected function services(): void
+    {
+        $this->app->bind($MODULE_NAME$ServiceContract::class, $MODULE_NAME$Service::class);
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "name": "Media",
+    "alias": "media",
+    "description": "",
+    "keywords": [],
+    "priority": 50,
+    "providers": [
+        "Media\\Default\\Module\\Providers\\MediaServiceProvider"
+    ],
+    "files": []
+}

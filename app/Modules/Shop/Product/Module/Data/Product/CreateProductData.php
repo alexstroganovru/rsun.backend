@@ -1,0 +1,67 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Shop\Product\Module\Data\Product;
+
+use App\Enums\CurrencyEnum;
+use OpenApi\Annotations as OA;
+use Shop\Product\Module\Data\AbstractData;
+use Spatie\LaravelData\Attributes\Validation\Enum;
+use Spatie\LaravelData\Attributes\Validation\IntegerType;
+use Spatie\LaravelData\Attributes\Validation\Nullable;
+use Spatie\LaravelData\Attributes\Validation\Required;
+use Spatie\LaravelData\Attributes\Validation\StringType;
+use Spatie\LaravelData\Attributes\Validation\Uuid;
+
+/**
+ * @OA\Schema(
+ *    schema="CreateProductData",
+ *    required={"title"},
+ *
+ *    @OA\Property(property="title", type="string"),
+ *    @OA\Property(property="annotation", type="string", nullable=true),
+ *    @OA\Property(property="description", type="string", nullable=true),
+ *    @OA\Property(property="specification", type="string", nullable=true),
+ *    @OA\Property(property="article", type="string", nullable=true),
+ *    @OA\Property(property="variant", type="string", nullable=true),
+ *    @OA\Property(property="minimal", type="int", default=1),
+ *    @OA\Property(property="unit", type="string", nullable=true),
+ *    @OA\Property(property="price", type="int", default=0),
+ *    @OA\Property(property="currency", ref="#/components/schemas/CurrencyEnum"),
+ *    @OA\Property(property="parent_id", type="string", format="uuid", nullable=true),
+ * )
+ */
+final class CreateProductData extends AbstractData
+{
+    public function __construct(
+        #[Required, StringType]
+        public readonly string $title,
+        #[Nullable, StringType]
+        public readonly ?string $variant = null,
+
+        #[Nullable, StringType]
+        public readonly ?string $annotation = null,
+        #[Nullable, StringType]
+        public readonly ?string $description = null,
+        #[Nullable, StringType]
+        public readonly ?string $specification = null,
+
+        #[Nullable, StringType]
+        public readonly ?string $article = null,
+
+        #[Required, IntegerType]
+        public readonly int $minimal = 1,
+
+        #[Nullable, StringType]
+        public readonly ?string $unit = null,
+
+        #[Required, IntegerType]
+        public readonly int $price = 0,
+        #[Nullable, Enum(CurrencyEnum::class)]
+        public readonly CurrencyEnum $currency = CurrencyEnum::RUB,
+
+        #[Nullable, Uuid]
+        public readonly ?string $parent_id = null,
+    ) {}
+}

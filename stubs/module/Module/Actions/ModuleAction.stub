@@ -1,0 +1,18 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Actions;
+
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Entities\$MODULE_NAME$;
+
+abstract class $MODULE_NAME$Action extends Action
+{
+    public function __construct(
+        public $MODULE_NAME$ $$MODULE_NAME_LOWER$,
+    ) {
+        parent::__construct();
+    }
+
+    public function validate(): void {}
+}

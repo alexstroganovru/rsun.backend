@@ -1,0 +1,11 @@
+{
+    "name": "Shop",
+    "alias": "shop",
+    "description": "",
+    "keywords": [],
+    "priority": 100,
+    "providers": [
+        "Shop\\Default\\Module\\Providers\\ShopServiceProvider"
+    ],
+    "files": []
+}

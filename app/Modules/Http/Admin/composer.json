@@ -1,0 +1,17 @@
+{
+    "name": "Http - Admin",
+    "authors": [
+        {
+            "name": "Alexandr Stroganov",
+            "email": "me@alexstroganov.ru",
+            "homepage": "https://gitlab.com/alexstroganovru"
+        }
+    ],
+    "require": {
+        "moonshine/moonshine": "^3",
+        "moonshine/ru": "^1.0",
+        "moonshine/advanced": "^1.0",
+        "moonshine/easymde": "^1.0",
+        "moonshine/permissions": "^2.0"
+    }
+}

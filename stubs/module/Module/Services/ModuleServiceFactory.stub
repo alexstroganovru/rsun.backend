@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Services;
+
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Entities\$MODULE_NAME$;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Services\Contracts\$MODULE_NAME$ServiceContract;
+
+final class $MODULE_NAME$ServiceFactory
+{
+    private $MODULE_NAME$ $$MODULE_NAME_LOWER$;
+
+    public function withModel($MODULE_NAME$ $$MODULE_NAME_LOWER$): self
+    {
+        $this->$MODULE_NAME_LOWER$ = $$MODULE_NAME_LOWER$;
+
+        return $this;
+    }
+
+    public function make(): $MODULE_NAME$ServiceContract
+    {
+        return new $MODULE_NAME$Service($this->$MODULE_NAME_LOWER$, $MODULE_NAME$Manager::repository());
+        /*
+        return app()->make($MODULE_NAME$ServiceContract::class, [
+            '$MODULE_NAME_LOWER$' => $this->$MODULE_NAME_LOWER$,
+            'repository' => $MODULE_NAME$Manager::repository(),
+        ]);
+        // FIXME: NOT IDEAS WHY NOT WORKING
+        */
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "name": "Brand",
+    "alias": "shop_brand",
+    "description": "",
+    "keywords": [],
+    "priority": 7,
+    "providers": [
+        "Shop\\Brand\\Module\\Providers\\BrandServiceProvider"
+    ],
+    "files": []
+}

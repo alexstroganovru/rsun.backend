@@ -1,0 +1,11 @@
+{
+    "name": "Page",
+    "alias": "default_page",
+    "description": "",
+    "keywords": [],
+    "priority": 5,
+    "providers": [
+        "Default\\Page\\Module\\Providers\\PageServiceProvider"
+    ],
+    "files": []
+}

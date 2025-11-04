@@ -1,0 +1,11 @@
+{
+    "name": "Url",
+    "alias": "default_url",
+    "description": "",
+    "keywords": [],
+    "priority": 2,
+    "providers": [
+        "Default\\Url\\Module\\Providers\\UrlServiceProvider"
+    ],
+    "files": []
+}

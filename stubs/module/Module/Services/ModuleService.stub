@@ -1,0 +1,64 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Services;
+
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Actions\ChangeStatus$MODULE_NAME$Action;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Actions\Delete$MODULE_NAME$Action;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Actions\Update$MODULE_NAME$Action;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\ChangeStatus$MODULE_NAME$Data;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\Update$MODULE_NAME$Data;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Entities\$MODULE_NAME$;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Repositories\Contracts\$MODULE_NAME$RepositoryContract;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Services\Contracts\$MODULE_NAME$ServiceContract;
+
+final class $MODULE_NAME$Service extends Service implements $MODULE_NAME$ServiceContract
+{
+    private $MODULE_NAME$ $$MODULE_NAME_LOWER$;
+
+    public function __construct(
+        $MODULE_NAME$ $$MODULE_NAME_LOWER$,
+        private readonly $MODULE_NAME$RepositoryContract $repository,
+    ) {
+        $this->set($$MODULE_NAME_LOWER$);
+    }
+
+    public function get(): $MODULE_NAME$
+    {
+        return $this->$MODULE_NAME_LOWER$;
+    }
+
+    public function set($MODULE_NAME$ $$MODULE_NAME_LOWER$): self
+    {
+        $this->$MODULE_NAME_LOWER$ = $this->repository->load($$MODULE_NAME_LOWER$);
+
+        return $this;
+    }
+
+    public function refresh(): self
+    {
+        $this->$MODULE_NAME_LOWER$ = $this->repository->fresh($this->$MODULE_NAME_LOWER$);
+
+        return $this;
+    }
+
+    public function update(Update$MODULE_NAME$Data $data, bool $refresh = false): self
+    {
+        (new Update$MODULE_NAME$Action($this->$MODULE_NAME_LOWER$, $data))->handle();
+
+        return $refresh ? $this->refresh() : $this;
+    }
+
+    public function delete(): void
+    {
+        (new Delete$MODULE_NAME$Action($this->$MODULE_NAME_LOWER$))->handle();
+    }
+
+    public function changeStatus(ChangeStatus$MODULE_NAME$Data $data, bool $refresh = false): self
+    {
+        (new ChangeStatus$MODULE_NAME$Action($this->$MODULE_NAME_LOWER$, $data))->handle();
+
+        return $refresh ? $this->refresh() : $this;
+    }
+}

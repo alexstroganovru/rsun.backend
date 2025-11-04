@@ -1,0 +1,34 @@
+<?php
+
+declare(strict_types=1);
+
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Actions\ChangeStatus$MODULE_NAME$Action;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\ChangeStatus$MODULE_NAME$Data;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Dictionaries\$MODULE_NAME$Dictionary;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Entities\$MODULE_NAME$;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Enums\$MODULE_NAME$StatusEnum;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Exceptions\Entity\$MODULE_NAME$\$MODULE_NAME$NotChangeStatus;
+
+uses(Tests\ModulesTestCase::class)
+    ->group('actions', 'modules', 'modules-default', 'module-$MODULE_NAME_LOWER$');
+
+beforeEach(function (): void {
+    $this->$MODULE_NAME_LOWER$Entity = create$MODULE_NAME$();
+});
+
+test('should throw an error when trying to change $MODULE_NAME_LOWER$ status to New', function (): void {
+    $status = $MODULE_NAME$StatusEnum::NEW;
+
+    $this->$MODULE_NAME_LOWER$Entity->forceFill([$MODULE_NAME$Dictionary::FIELD_STATUS => $MODULE_NAME$StatusEnum::OFFLINE])->save();
+
+    (new ChangeStatus$MODULE_NAME$Action($this->$MODULE_NAME_LOWER$Entity, ChangeStatus$MODULE_NAME$Data::from(['status' => $status])))->handle();
+})
+    ->throws($MODULE_NAME$NotChangeStatus::class);
+
+test('successfully change $MODULE_NAME_LOWER$ status to Online', function (): void {
+    $status = $MODULE_NAME$StatusEnum::ONLINE;
+
+    (new ChangeStatus$MODULE_NAME$Action($this->$MODULE_NAME_LOWER$Entity, ChangeStatus$MODULE_NAME$Data::from(['status' => $status])))->handle();
+
+    expect($this->$MODULE_NAME_LOWER$Entity->refresh()->status)->toBe($status);
+});

@@ -1,0 +1,11 @@
+{
+    "name": "Basket",
+    "alias": "shop_basket",
+    "description": "",
+    "keywords": [],
+    "priority": 105,
+    "providers": [
+        "Shop\\Basket\\Module\\Providers\\BasketServiceProvider"
+    ],
+    "files": []
+}

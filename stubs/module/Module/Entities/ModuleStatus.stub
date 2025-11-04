@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Entities;
+
+use App\Models\StatusModel;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Dictionaries\$MODULE_NAME$Dictionary;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Enums\$MODULE_NAME$StatusEnum;
+
+class $MODULE_NAME$Status extends StatusModel
+{
+    protected $table = $MODULE_NAME$Dictionary::TABLE_STATUS;
+
+    protected function casts(): array
+    {
+        return [...parent::casts(), $MODULE_NAME$Dictionary::FIELD_STATUS => $MODULE_NAME$StatusEnum::class];
+    }
+}

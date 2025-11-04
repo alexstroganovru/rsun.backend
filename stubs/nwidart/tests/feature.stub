@@ -1,0 +1,9 @@
+<?php
+
+uses(Tests\ModulesTestCase::class)
+    ->group('modules', 'module-$CLASS$');
+
+test('successfully $CLASS$', function (): void {
+    $response = $this->get('/');
+    $response->assertStatus(200);
+});

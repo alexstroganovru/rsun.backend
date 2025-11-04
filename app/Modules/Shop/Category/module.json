@@ -1,0 +1,11 @@
+{
+    "name": "Category",
+    "alias": "shop_category",
+    "description": "",
+    "keywords": [],
+    "priority": 101,
+    "providers": [
+        "Shop\\Category\\Module\\Providers\\CategoryServiceProvider"
+    ],
+    "files": []
+}

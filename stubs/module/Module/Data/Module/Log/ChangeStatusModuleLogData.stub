@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\Log;
+
+use App\Data\Contracts\LogDataContract;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\Data;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Enums\$MODULE_NAME$StatusEnum;
+use OpenApi\Annotations as OA;
+use Spatie\LaravelData\Attributes\Validation\ArrayType;
+use Spatie\LaravelData\Attributes\Validation\Enum;
+use Spatie\LaravelData\Attributes\Validation\Required;
+
+/**
+ * @OA\Schema(
+ *    schema="ChangeStatus$MODULE_NAME$LogData",
+ *    required={"old_status", "new_status"},
+ *
+ *    @OA\Property(property="old_status", ref="#/components/schemas/$MODULE_NAME$StatusEnum"),
+ *    @OA\Property(property="new_status", ref="#/components/schemas/$MODULE_NAME$StatusEnum"),
+ *    @OA\Property(property="data", type="array"),
+ * )
+ */
+class ChangeStatus$MODULE_NAME$LogData extends Data implements LogDataContract
+{
+    public function __construct(
+        #[Required, Enum($MODULE_NAME$StatusEnum::class)]
+        public readonly $MODULE_NAME$StatusEnum $old_status,
+        #[Required, Enum($MODULE_NAME$StatusEnum::class)]
+        public readonly $MODULE_NAME$StatusEnum $new_status,
+        #[ArrayType]
+        public readonly array $data = [],
+    ) {}
+}

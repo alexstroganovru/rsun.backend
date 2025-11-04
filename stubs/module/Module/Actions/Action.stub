@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Actions;
+
+use App\Actions\Action as BaseAction;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Repositories\Contracts\$MODULE_NAME$RepositoryContract;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Services\$MODULE_NAME$Manager;
+
+abstract class Action extends BaseAction
+{
+    protected $MODULE_NAME$RepositoryContract $repository;
+
+    public function __construct()
+    {
+        $this->repository = $MODULE_NAME$Manager::repository();
+    }
+}

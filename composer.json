@@ -1,0 +1,188 @@
+{
+    "name": "rsun/backend",
+    "type": "project",
+    "description": "rsun",
+    "authors": [
+        {
+            "name": "Alexandr Stroganov",
+            "email": "me@alexstroganov.ru",
+            "homepage": "https://gitlab.com/alexstroganovru"
+        }
+    ],
+    "keywords": [
+        "laravel",
+        "php"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "ext-fileinfo": "*",
+        "kalnoy/nestedset": "^6.0",
+        "laravel/framework": "^11.9",
+        "laravel/sanctum": "^4.0",
+        "laravel/tinker": "^2.9",
+        "lee-to/moonshine-tree-resource": "^2.0",
+        "nwidart/laravel-modules": "^12",
+        "predis/predis": "^2.2",
+        "propaganistas/laravel-phone": "^5.3",
+        "spatie/laravel-data": "^4.11",
+        "spatie/laravel-medialibrary": "^11.12",
+        "spatie/laravel-typescript-transformer": "^2.5",
+        "spatie/typescript-transformer": "^2.4",
+        "staudenmeir/eloquent-has-many-deep": "^1.20",
+        "visual-ideas/moonshine-spatie-medialibrary": "^3.0"
+    },
+    "require-dev": {
+        "barryvdh/laravel-debugbar": "^3.14",
+        "barryvdh/laravel-ide-helper": "^3.2",
+        "darkaonline/l5-swagger": "^8.6",
+        "driftingly/rector-laravel": "^2.0",
+        "fakerphp/faker": "^1.23",
+        "kitloong/laravel-migrations-generator": "^7.1",
+        "larastan/larastan": "^3",
+        "laravel/pail": "^1.1",
+        "laravel/pint": "^1.18",
+        "laravel/telescope": "^5.2",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.5",
+        "nunomaduro/phpinsights": "^2.12",
+        "orchestra/testbench": "^9.5",
+        "pestphp/pest": "^3.5",
+        "pestphp/pest-plugin-faker": "^3.0",
+        "pestphp/pest-plugin-laravel": "^3.0",
+        "pestphp/pest-plugin-watch": "^3.0",
+        "rector/rector": "*",
+        "shipmonk/composer-dependency-analyser": "^1.8",
+        "symplify/easy-coding-standard": "^12.5",
+        "vimeo/psalm": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/",
+            "Default\\": "app/Modules/Default/",
+            "Media\\": "app/Modules/Media/",
+            "Shop\\": "app/Modules/Shop/",
+            "Payment\\": "app/Modules/Payment/",
+            "Warehouse\\": "app/Modules/Warehouse/",
+            "Admin\\": "app/Modules/Admin/",
+            "Project\\": "app/Modules/Project/",
+            "Http\\": "app/Modules/Http/"
+        },
+        "files": [
+            "app/Helpers/BaseHelpers.php",
+            "app/Helpers/MoneyHelpers.php",
+            "app/Helpers/BladeHelpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/",
+            "Default\\Tests\\": "app/Modules/Default/*/tests/",
+            "Media\\Tests\\": "app/Modules/Media/*/tests/",
+            "Media\\Tests\\Default\\": "app/Modules/Media/Default/tests/",
+            "Shop\\Tests\\": "app/Modules/Shop/*/tests/",
+            "Shop\\Default\\Tests\\": "app/Modules/Shop/Default/tests/",
+            "Payment\\Tests\\": "app/Modules/Payment/*/tests/",
+            "Payment\\Default\\Tests\\": "app/Modules/Payment/Default/tests/",
+            "Warehouse\\Tests\\": "app/Modules/Warehouse/*/tests/",
+            "Warehouse\\Default\\Tests\\": "app/Modules/Warehouse/Default/tests/",
+            "Admin\\Tests\\": "app/Modules/Admin/*/tests/",
+            "Admin\\Default\\Tests\\": "app/Modules/Admin/Default/tests/",
+            "Project\\Tests\\": "app/Modules/Project/*/tests/",
+            "Project\\Default\\Tests\\": "app/Modules/Project/Default/tests/",
+            "Http\\Tests\\": "app/Modules/Http/*/tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+        ],
+        "post-install-cmd": [
+            "@ide-helper",
+            "@php artisan telescope:publish --ansi"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi"
+        ],
+        "log": "php artisan pail",
+        "ide-helper": [
+            "@ide-helper-base",
+            "@ide-helpder-migrations"
+        ],
+        "ide-helper-base": [
+            "Illuminate\\Foundation\\ComposerScripts::postUpdate",
+            "@php artisan ide-helper:generate",
+            "@php artisan ide-helper:meta",
+            "@php artisan ide-helper:model -M"
+        ],
+        "ide-helper-migrations": [
+            "php artisan migrate:generate --squash -p ./ --table-filename _ide_helper_migrations.php --skip-log"
+        ],
+        "swagger": "php artisan l5-swagger:generate",
+        "test": "php artisan test --env=testing",
+        "test:cc": [
+            "@putenv XDEBUG_MODE=coverage",
+            "php -d memory_limit=2048M  artisan test --coverage-html reports"
+        ],
+        "test:arch": "php -d memory_limit=8192M artisan test --group=arch",
+        "pint": "@php vendor/bin/pint --ansi",
+        "refactor": "rector process -c rector.php",
+        "refactor:ci": "rector process -c rector.php --dry-run --ansi",
+        "insights": "@php artisan insights",
+        "cs:check": [
+            "@pint",
+            "@phpstan",
+            "@psalm"
+        ],
+        "cs:fix": "vendor/bin/ecs check src tests --fix --ansi",
+        "ecs": "vendor/bin/ecs check app tests --clear-cache --ansi",
+        "phpstan": "@php vendor/bin/phpstan analyse --verbose --ansi",
+        "psalm": "vendor/bin/psalm -c psalm.xml --show-info=false",
+        "psalm:ci": "vendor/bin/psalm -c psalm.xml --show-info=false --output-format=github --shepherd --stats --threads=4 --no-cache",
+        "dependenci:analyze": "vendor/bin/composer-dependency-analyser",
+        "import:toAi": "git archive --format=zip HEAD > import_git_to_ai.zip",
+        "import:check": "bash bash/check_imports.sh"
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": [
+                "laravel/telescope",
+                "barryvdh/laravel-ide-helper"
+            ]
+        },
+        "merge-plugin": {
+            "include": [
+                "app/Modules/Default/*/composer.json",
+                "app/Modules/Media/*/composer.json",
+                "app/Modules/Shop/*/composer.json",
+                "app/Modules/Payment/*/composer.json",
+                "app/Modules/Warehouse/*/composer.json",
+                "app/Modules/Project/*/composer.json",
+                "app/Modules/Admin/*/composer.json",
+                "app/Modules/Http/*/composer.json"
+            ]
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true,
+            "wikimedia/composer-merge-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

@@ -1,0 +1,11 @@
+{
+    "name": "User",
+    "alias": "user",
+    "description": "",
+    "keywords": [],
+    "priority": 1,
+    "providers": [
+        "Default\\User\\Module\\Providers\\UserServiceProvider"
+    ],
+    "files": []
+}

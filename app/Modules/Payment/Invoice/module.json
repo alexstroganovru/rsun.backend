@@ -1,0 +1,11 @@
+{
+    "name": "Invoice",
+    "alias": "payment_invoice",
+    "description": "",
+    "keywords": [],
+    "priority": 201,
+    "providers": [
+        "Payment\\Invoice\\Module\\Providers\\InvoiceServiceProvider"
+    ],
+    "files": []
+}

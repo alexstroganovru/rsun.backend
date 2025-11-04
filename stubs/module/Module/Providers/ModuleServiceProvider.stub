@@ -1,0 +1,31 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $MODULE_GROUP$\$MODULE_NAME$\Module\Providers;
+
+use App\Providers\AbstractModuleServiceProvider;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Entities\$MODULE_NAME$;
+use Illuminate\Database\Eloquent\Relations\Relation;
+use Nwidart\Modules\Traits\PathNamespace;
+
+class $MODULE_NAME$ServiceProvider extends AbstractModuleServiceProvider
+{
+    protected string $name = '$MODULE_NAME$';
+
+    protected string $nameLower = '$MODULE_NAME_LOWER$';
+
+    public function boot(): void
+    {
+        Relation::morphMap([
+            $MODULE_NAME$::MORPH_ALIAS => $MODULE_NAME$::class,
+        ]);
+
+        $this->loadMigrationsFrom(module_path($this->name, 'database/migrations'));
+    }
+
+    public function register(): void
+    {
+        $this->app->register(BindServiceProvider::class);
+    }
+}

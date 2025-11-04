@@ -1,0 +1,50 @@
+<?php
+
+declare(strict_types=1);
+
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\ChangeStatus$MODULE_NAME$Data;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Data\$MODULE_NAME$\Update$MODULE_NAME$Data;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Dictionaries\$MODULE_NAME$Dictionary;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Entities\$MODULE_NAME$;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Enums\$MODULE_NAME$StatusEnum;
+use $MODULE_GROUP$\$MODULE_NAME$\Module\Services\$MODULE_NAME$Manager;
+
+uses(Tests\ModulesTestCase::class)
+    ->group('services', 'modules', 'modules-default', 'module-$MODULE_NAME_LOWER$');
+
+beforeEach(function (): void {
+    $this->$MODULE_NAME_LOWER$ = create$MODULE_NAME$();
+
+    $this->$MODULE_NAME_LOWER$Service = $MODULE_NAME$Manager::service($this->$MODULE_NAME_LOWER$);
+});
+
+test('successfully update $MODULE_NAME_LOWER$', function (): void {
+    $data = Update$MODULE_NAME$Data::from(make$MODULE_NAME$Data());
+
+    $this->$MODULE_NAME_LOWER$Service->update($data, refresh: true);
+
+    $find$MODULE_NAME$ = $this->$MODULE_NAME_LOWER$Service->get();
+
+    expect($find$MODULE_NAME$->title)->toBe($data->title);
+});
+
+test('successfully change $MODULE_NAME_LOWER$ status to Online', function (): void {
+    $status = $MODULE_NAME$StatusEnum::ONLINE;
+
+    $this->$MODULE_NAME_LOWER$Service->changeStatus(ChangeStatus$MODULE_NAME$Data::from(['status' => $status]));
+
+    expect($this->$MODULE_NAME_LOWER$Service->get()->status)->toBe($status);
+});
+
+function make$MODULE_NAME$Data(array $attributes = []): array
+{
+    return [
+        $MODULE_NAME$Dictionary::FIELD_TITLE => fake()->sentence(),
+        ...$attributes,
+    ];
+}
+
+function create$MODULE_NAME$(array $attributes = []): $MODULE_NAME$
+{
+    return $MODULE_NAME$::factory()->create($attributes);
+}

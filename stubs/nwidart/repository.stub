@@ -1,0 +1,9 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $CLASS_NAMESPACE$;
+
+use App\Repositories\Repository as BaseRepository;
+
+readonly class $CLASS$ extends BaseRepository {}

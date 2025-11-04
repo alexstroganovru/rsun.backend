@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $CLASS_NAMESPACE$;
+
+use App\Http\Controllers\Api\ApiController;
+use App\Http\Requests\Request;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Response;
+
+class $CLASS$ extends ApiController
+{
+    public function index(): JsonResponse
+    {
+        return response()->json(['message' => '$LOWER_NAME$::index']);
+    }
+
+    public function store(Request $request): JsonResponse
+    {
+        return response()->json(['message' => '$LOWER_NAME$::store'], Response::HTTP_CREATED);
+    }
+
+    public function show(int|string $id): JsonResponse
+    {
+        return response()->json(['message' => '$LOWER_NAME$::show']);
+    }
+
+    public function update(Request $request, int|string $id): JsonResponse
+    {
+        return response()->json(['message' => '$LOWER_NAME$::update']);
+    }
+
+    public function destroy(int|string $id): JsonResponse
+    {
+        return response()->json(['message' => '$LOWER_NAME$::destroy'], Response::HTTP_NO_CONTENT);
+    }
+}
